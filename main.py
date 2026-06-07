@@ -53,7 +53,7 @@ Y = "🟡 "
 one_player = False
 COMP_SKILL = 2
 DECAY_RATE = 0.6
-WIN_MULTIPLIER = 6
+WIN_MULTIPLIER = 5
 LOSE_MULTIPLIER = 7
 THREE_ROW_MULTIPLIER = 4
 TWO_ROW_MULTIPLIER = 2
@@ -687,7 +687,8 @@ while 1:
                     stop = True
                 elif not stop:
                     reset()
-                    transition_turn(whose_turn)
+                    if not full_col:
+                        transition_turn(whose_turn)
             #Menu Buttons 
             if menu_up:
                 if (size[0]/2 + HALF_C - 2.7*CELL_SIZE < pygame.mouse.get_pos()[0] < size[0]/2 + HALF_C - 2.7*CELL_SIZE + 2.1*CELL_SIZE and size[1]/2 + HALF_C - .75*CELL_SIZE < pygame.mouse.get_pos()[1] < size[1]/2 + HALF_C - .75*CELL_SIZE + 1.5*CELL_SIZE): #These statements are also from anthropic claude sonnet (just the dimentions), because I know how but do not have time to write them
